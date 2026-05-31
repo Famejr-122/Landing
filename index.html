@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaBiz - Modern Business Landing Page</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--primary:#4f46e5;
+--secondary:#7c3aed;
+--dark:#0f172a;
+--light:#ffffff;
+--gray:#64748b;
+--bg:#f8fafc;
+}
+
+body{
+background:var(--bg);
+color:var(--dark);
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(10px);
+z-index:1000;
+box-shadow:0 2px 15px rgba(0,0,0,.05);
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+}
+
+.logo{
+font-size:1.7rem;
+font-weight:800;
+color:var(--primary);
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:var(--dark);
+font-weight:500;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+background:linear-gradient(135deg,#eef2ff,#f5f3ff);
+padding-top:100px;
+}
+
+.hero-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.hero-text h1{
+font-size:3.5rem;
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.hero-text span{
+color:var(--primary);
+}
+
+.hero-text p{
+font-size:1.1rem;
+color:var(--gray);
+margin-bottom:30px;
+}
+
+.btn-group{
+display:flex;
+gap:15px;
+}
+
+.btn{
+padding:14px 30px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:1rem;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-primary{
+background:var(--primary);
+color:white;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+}
+
+.btn-secondary{
+background:white;
+border:1px solid #ddd;
+}
+
+.hero-image{
+height:450px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+border-radius:25px;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:7rem;
+font-weight:800;
+box-shadow:0 20px 50px rgba(79,70,229,.3);
+}
+
+section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:2.5rem;
+margin-bottom:10px;
+}
+
+.section-title p{
+color:var(--gray);
+}
+
+.features-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.feature-card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+}
+
+.icon{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.about{
+background:white;
+}
+
+.about-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+
+.about-image{
+height:400px;
+border-radius:20px;
+background:url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200')
+center/cover no-repeat;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+.stats{
+display:flex;
+gap:25px;
+margin-top:25px;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h3{
+font-size:2rem;
+color:var(--primary);
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.service-card{
+background:white;
+padding:30px;
+border-radius:20px;
+transition:.3s;
+}
+
+.service-card:hover{
+background:var(--primary);
+color:white;
+transform:translateY(-10px);
+}
+
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.project{
+height:250px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:1.5rem;
+font-weight:700;
+}
+
+.pricing-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.price-card{
+background:white;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.price{
+font-size:3rem;
+color:var(--primary);
+margin:20px 0;
+}
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.team-card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.avatar{
+width:120px;
+height:120px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+margin:auto;
+margin-bottom:20px;
+}
+
+.testimonials{
+background:white;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.testimonial{
+padding:30px;
+border-radius:20px;
+background:#f8fafc;
+}
+
+.contact-wrapper{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,textarea{
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+outline:none;
+}
+
+footer{
+background:var(--dark);
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.back-to-top{
+position:fixed;
+bottom:20px;
+right:20px;
+width:50px;
+height:50px;
+border-radius:50%;
+background:var(--primary);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+font-size:1.3rem;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.hero-content,
+.about-content,
+.contact-wrapper{
+grid-template-columns:1fr;
+}
+
+.hero-text h1{
+font-size:2.5rem;
+}
+
+.nav-links{
+display:none;
+}
+
+.hero-image{
+height:300px;
+font-size:4rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">FameDev</div>
+
+<div class="nav-links">
+<a href="#features">Features</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-content">
+
+<div class="hero-text">
+<h1>Grow Your Business With <span>Modern Digital Solutions</span></h1>
+<p>Helping businesses increase revenue, improve customer engagement, and scale with modern technology.</p>
+
+<div class="btn-group">
+<button class="btn btn-primary">Get Started</button>
+<button class="btn btn-secondary">Learn More</button>
+</div>
+</div>
+
+<div class="hero-image">
+🚀
+</div>
+
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+
+<div class="section-title">
+<h2>Features</h2>
+<p>Everything your business needs.</p>
+</div>
+
+<div class="features-grid">
+
+<div class="feature-card reveal">
+<div class="icon">⚡</div>
+<h3>Fast Performance</h3>
+<p>Optimized for speed and conversions.</p>
+</div>
+
+<div class="feature-card reveal">
+<div class="icon">📱</div>
+<h3>Responsive Design</h3>
+<p>Looks perfect on every device.</p>
+</div>
+
+<div class="feature-card reveal">
+<div class="icon">🔒</div>
+<h3>Secure</h3>
+<p>Built using best security practices.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+
+<div class="container">
+
+<div class="about-content">
+
+<div class="about-image"></div>
+
+<div>
+<h2>About Us</h2>
+<p>We create innovative digital experiences that help brands stand out and succeed in competitive markets.</p>
+
+<div class="stats">
+
+<div class="stat">
+<h3>250+</h3>
+<p>Clients</p>
+</div>
+
+<div class="stat">
+<h3>500+</h3>
+<p>Projects</p>
+</div>
+
+<div class="stat">
+<h3>99%</h3>
+<p>Success</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Services</h2>
+<p>Solutions tailored to your business.</p>
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+<h3>Web Development</h3>
+<p>Modern responsive websites.</p>
+</div>
+
+<div class="service-card">
+<h3>UI/UX Design</h3>
+<p>Beautiful user experiences.</p>
+</div>
+
+<div class="service-card">
+<h3>SEO Optimization</h3>
+<p>Increase visibility online.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="portfolio">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Portfolio</h2>
+<p>Recent work and success stories.</p>
+</div>
+
+<div class="portfolio-grid">
+
+<div class="project">SM Eletricals</div>
+<div class="project">TaskFlow</div>
+<div class="project">Engineer Tanko IT Service</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="pricing">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Pricing</h2>
+<p>Flexible plans for everyone.</p>
+</div>
+
+<div class="pricing-grid">
+
+<div class="price-card">
+<h3>Starter</h3>
+<div class="price">$19</div>
+<p>Perfect for startups.</p>
+</div>
+
+<div class="price-card">
+<h3>Professional</h3>
+<div class="price">$49</div>
+<p>Most popular plan.</p>
+</div>
+
+<div class="price-card">
+<h3>Enterprise</h3>
+<div class="price">$99</div>
+<p>Advanced business features.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+<h2>Our Team</h2>
+</div>
+
+<div class="team-grid">
+
+<div class="team-card">
+<div class="avatar"></div>
+<h3>John Doe</h3>
+<p>CEO</p>
+</div>
+
+<div class="team-card">
+<div class="avatar"></div>
+<h3>Sarah Smith</h3>
+<p>Designer</p>
+</div>
+
+<div class="team-card">
+<div class="avatar"></div>
+<h3>Fame Jr</h3>
+<p>Developer</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="testimonials">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Testimonials</h2>
+</div>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<p>Excellent service and outstanding support.</p>
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<p>Our business grew significantly after working with them.</p>
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<p>Professional team and fantastic results.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Contact Us</h2>
+</div>
+
+<div class="contact-wrapper">
+
+<form>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<textarea rows="5" placeholder="Message"></textarea>
+<button class="btn btn-primary">Send Message</button>
+</form>
+
+<div>
+<h3>Business Information</h3>
+<p>Email: famejr58@gmail.com</p>
+<p>Phone: +1233 55618341</p>
+<p>Location: Worldwide</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 FameDev. All Rights Reserved.</p>
+</footer>
+
+<div class="back-to-top" id="topBtn">↑</div>
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+
+reveals.forEach(item => {
+
+const windowHeight = window.innerHeight;
+const revealTop = item.getBoundingClientRect().top;
+
+if(revealTop < windowHeight - 100){
+item.classList.add('active');
+}
+
+});
+
+});
+
+document.getElementById('topBtn').addEventListener('click',()=>{
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+});
+
+</script>
+
+</body>
+</html>
